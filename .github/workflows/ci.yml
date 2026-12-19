@@ -43,6 +43,9 @@ jobs:
             arch: x86 # 32-bit Julia binaries are not available on macOS
           - os: windows-latest
             arch: x86
+            version: '1' # Julia 1.13.5 deadlocks on i686 Windows when tests throw (JuliaLang/julia#65506)
+          - os: windows-latest
+            arch: x86
             version: 'pre' # Julia 1.14 prerelease has no 32-bit Windows binaries
         include:
           - arch: aarch64
