@@ -31,27 +31,48 @@ jobs:
         os:
           - ubuntu-latest
           - windows-latest
-          - macos-13  # Intel
+          - macos-15-intel  # Intel
         threads:
           - '5'
         version:
-          - '1.5'
+          - 'lts'
           - '1'
+          - 'pre'
         exclude:
-          - os: macos-13
+          - os: macos-15-intel
             arch: x86 # 32-bit Julia binaries are not available on macOS
         include:
           - arch: aarch64
             exclusive: '0'
             os: macos-latest  # Arm
             threads: '5'
-            version: '1'  # macos-latest (aarch64) need Julia >= v1.8+
+            version: 'lts'
+          - arch: aarch64
+            exclusive: '0'
+            os: macos-latest  # Arm
+            threads: '5'
+            version: '1'
+          - arch: aarch64
+            exclusive: '0'
+            os: macos-latest  # Arm
+            threads: '5'
+            version: 'pre'
           # (exclusive=1, threads=2)
           - arch: x64
             exclusive: '1'
             os: ubuntu-latest
             threads: '2'
+            version: 'lts'
+          - arch: x64
+            exclusive: '1'
+            os: ubuntu-latest
+            threads: '2'
             version: '1'
+          - arch: x64
+            exclusive: '1'
+            os: ubuntu-latest
+            threads: '2'
+            version: 'pre'
     steps:
       - uses: actions/checkout@v4
       - uses: julia-actions/setup-julia@v2
