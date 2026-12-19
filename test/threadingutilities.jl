@@ -92,3 +92,22 @@ end
   # test copy on the reinitialized tasks
   foreach(test_copy, eachindex(ThreadingUtilities.TASKS))
 end
+
+@testset "GC doesn't wait for a spinning task" begin
+  # `time_to_safepoint` exists from Julia 1.9 on
+  if hasfield(Base.GC_Num, :time_to_safepoint) && !isempty(ThreadingUtilities.TASKS)
+    # only task 1 spins, so the test doesn't need a free core per thread
+    ThreadingUtilities.sleep_all_tasks()
+    x = rand(10)
+    y = similar(x)
+    waits = map(1:10) do _
+      GC.@preserve x y begin
+        launch_thread_copy!(1, y, x)
+        @test !ThreadingUtilities.wait(1)
+      end
+      GC.gc(false)
+      Base.gc_num().time_to_safepoint
+    end
+    @test minimum(waits) < 1_000_000
+  end
+end
