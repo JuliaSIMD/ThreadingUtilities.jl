@@ -31,6 +31,7 @@ function (tt::ThreadTask)()
         continue
       end
       pause()
+      GC.safepoint()
       if (wait_counter += one(UInt32)) > max_wait
         wait_counter = zero(UInt32)
         _atomic_cas_cmp!(p, SPIN, WAIT) && Base.wait()
