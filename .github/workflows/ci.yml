@@ -41,6 +41,9 @@ jobs:
         exclude:
           - os: macos-15-intel
             arch: x86 # 32-bit Julia binaries are not available on macOS
+          - os: windows-latest
+            arch: x86
+            version: 'pre' # Julia 1.14 prerelease has no 32-bit Windows binaries
         include:
           - arch: aarch64
             exclusive: '0'
